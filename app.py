@@ -11,7 +11,6 @@ def initialize_messages():
              assist people by providing guidance on Boxing and
              offering answers in a professional manner."""}]
 messages_prmt = initialize_messages()
-print (messages_prmt)
 def customLLMBot(user_input, history):
     global messages_prmt
 
@@ -26,7 +25,7 @@ def customLLMBot(user_input, history):
     messages_prmt.append({"role": "assistant", "content": LLM_reply})
 
     return LLM_reply
-    iface = gradio.ChatInterface(customLLMBot,
+iface = gradio.ChatInterface(customLLMBot,
                      chatbot=gradio.Chatbot(height=300),
                      textbox=gradio.Textbox(placeholder="Ask me a question related to law"),
                      title="BoxingCoach ChatBot",
